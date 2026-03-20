@@ -1,14 +1,11 @@
 import React, { useState, useContext } from 'react';
 import styles from './Selling_form.module.css';
-import axios from 'axios';
 import { StoreContext } from '../context/StoreContext';
-import { handleError, handleSuccess } from '../utils';
+import { handleError, handleSuccess, axiosInstance } from '../utils';
 import { useNavigate } from 'react-router-dom';
 import Loading from '../Buying_page/Loading';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
-const API = import.meta.env.VITE_API_URL;
 
 const Selling_form = () => {
     const navigate = useNavigate();
@@ -70,15 +67,9 @@ const Selling_form = () => {
         });
 
         try {
-            const response = await axios.post(
-                `${API}/sell`,
-                dataPayload,
-                {
-                    headers: {
-                        'Content-Type': 'multipart/form-data',
-                        'Authorization': `Bearer ${token}`,
-                    },
-                }
+            const response = await axiosInstance.post(
+                '/sell',
+                dataPayload
             );
 
             if (response.data.success) {
